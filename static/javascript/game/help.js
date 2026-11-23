@@ -30,7 +30,6 @@ class Viyb extends Helper{
         let bs2_s = this.r.bs2.v_inBS - this.r.bs2.l_v;
 //        let bs2_pv = reactor.gcn["4_n"].g + reactor.gcn["4_a"].g;
 //        let bs1_pv = reactor.gcn["3_n"].g + reactor.gcn["3_a"].g;
-console.log(bs1_s);
         if (this.r.bs1.v_inBS < 68 && bs1_s < 0){
              if (!this.r.gcn["3_n"].broken){
                 if (this.r.gcn["3_n"].work){
@@ -103,7 +102,25 @@ class DViyb extends Viyb{
 }
 
 class Viyt extends Helper{
-    update(){
-
+    update(power_use){
+        if (!this.r.t1.broken && this.r.bs1.m_sep > 280 && this.r.t1.obr == 0){
+            this.r.t1.set_unset_up_direction()
+            this.r.t1.start()
+        }
+        if (!this.r.t2.broken && this.r.bs2.m_sep > 280 && this.r.t2.obr == 0){
+            this.r.t2.set_unset_up_direction()
+            this.r.t2.start()
+        }
+         if (this.r.tsn.w_e / 1e3 < 20){
+             this.r.gcn["1_n"].source_power = 3;
+             this.r.gcn["3_n"].source_power = 3;
+             this.r.gcn["2_n"].source_power = 4;
+             this.r.gcn["4_n"].source_power = 4;
+        } else if (this.r.tsn.w_e / 1e3 > 30){
+             this.r.gcn["1_n"].source_power = 5;
+             this.r.gcn["2_n"].source_power = 5;
+             this.r.gcn["3_n"].source_power = 5;
+             this.r.gcn["4_n"].source_power = 5;
+        }
     }
 }

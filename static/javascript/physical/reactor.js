@@ -99,6 +99,7 @@ class Reactor {
         this.direction = 0; // Направление перемещения стержней.
         this.chosen = []; // Выбранные стержни.
         this.viyb = new Viyb(this);
+        this.viyt = new Viyt(this);
         // ГЦН.
         this.gcn = {
             "1_n": new Pump("1_n", 400, "ГЦН1"),
@@ -229,6 +230,9 @@ class Reactor {
          for (i = 0; i < k.length; i++){
             w_use[this.gcn[k[i]].source_power]["w"] -= this.gcn[k[i]].w_e;
             w_use[this.gcn[k[i]].source_power]["consumer"].push(k[i]);
+        }
+        if (this.viyt.active){
+            this.viyt.update(w_use);
         }
         return w_use;
     }

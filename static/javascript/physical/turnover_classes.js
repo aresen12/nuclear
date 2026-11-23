@@ -65,16 +65,6 @@ class Turnover{
     }
 
 
-    set_steam_direction(){
-        if (this.steam_direction == 1){
-            this.steam_direction = 0;
-            set_direction_ui(0, `${this.id_turnover}_direction_steam`);
-        } else {
-            this.steam_direction = 1;
-            set_direction_ui(1, `${this.id_turnover}_direction_steam`);
-        }
-    }
-
     update(g_re, p_in_reactor){
         var current_g = Math.min(g_re, this.g_max);
         if (!this.work && this.obr > 0){
@@ -129,9 +119,5 @@ class DTurnover extends Turnover{
 
     set_unset_up_direction() {
         socket.emit("method_send", {"room": room_id, "function": "set_unset_up_direction_turnover", "id_t": this.id_turnover});
-    }
-
-    set_steam_direction(){
-        socket.emit("method_send", {"room": room_id, "function": "set_steam_direction_turnover", "id_t": this.id_turnover});
     }
 }
