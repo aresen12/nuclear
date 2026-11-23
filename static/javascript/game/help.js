@@ -103,13 +103,29 @@ class DViyb extends Viyb{
 
 class Viyt extends Helper{
     update(power_use){
-        if (!this.r.t1.broken && this.r.bs1.m_sep > 280 && this.r.t1.obr == 0){
-            this.r.t1.set_unset_up_direction()
-            this.r.t1.start()
+        if (!this.r.t1.broken){
+            if (this.r.t1.obr == 0){
+                this.r.t1.set_unset_up_direction()
+                if (this.r.bs1.m_sep > 280){
+                    this.r.t1.start()
+                }
+            } else if (this.r.t1.obr == 3000 && this.r.t1.g_max < 2800) {
+                   this.r.t1.set_unset_up_direction()
+            } else{
+                this.r.t1.direction = 0;
+            }
         }
-        if (!this.r.t2.broken && this.r.bs2.m_sep > 280 && this.r.t2.obr == 0){
-            this.r.t2.set_unset_up_direction()
-            this.r.t2.start()
+        if (!this.r.t2.broken){
+            if (this.r.t2.obr == 0){
+                this.r.t2.set_unset_up_direction()
+                if (this.r.bs2.m_sep > 280){
+                    this.r.t2.start()
+                }
+            } else if (this.r.t2.obr == 3000 && this.r.t2.g_max < 2800) {
+                   this.r.t2.set_unset_up_direction()
+            } else{
+                this.r.t2.direction = 0;
+            }
         }
          if (this.r.tsn.w_e / 1e3 < 20){
              this.r.gcn["1_n"].source_power = 3;

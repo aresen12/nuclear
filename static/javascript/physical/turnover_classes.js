@@ -3,14 +3,12 @@ class Turnover{
         this.work = false;
         this.w_e = 0; // электрическая энергия
         this.obr = 0; // обороты
-        this.p_start = 2; // стартовое давление стартует при 70000 ПА
         this.broken = false; // сломан или нет
         this.v_down = 200; // скорость снижения оборотов при потере момента
         this.g_max = 0; // сколько может в конкретный момент пройти, если есть чему
         this.g_max_teor = 3000;  // максимальный расход через турбину
         this.direction = 0;
         this.id_turnover = id_turnover;
-        this.mode = 1; // направление пара 1- турбина 2 - пусковой отсек
         this.time = 0;
     }
 

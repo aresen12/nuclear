@@ -231,7 +231,8 @@ class Reactor {
             w_use[this.gcn[k[i]].source_power]["w"] -= this.gcn[k[i]].w_e;
             w_use[this.gcn[k[i]].source_power]["consumer"].push(k[i]);
         }
-        if (this.viyt.active){
+        console.log(this.viyt.active_f)
+        if (this.viyt.active_f){
             this.viyt.update(w_use);
         }
         return w_use;
