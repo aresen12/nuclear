@@ -13,6 +13,7 @@ from wiki import wiki
 from forum import forum
 from events_io import socketio
 from config import port, db_name, host, debug
+from admin_panel import panel
 
 application = Flask(__name__)
 application.config['SECRET_KEY'] = 'certificate'
@@ -39,6 +40,7 @@ db_session.global_init(db_name)
 application.register_blueprint(rs)
 application.register_blueprint(wiki)
 application.register_blueprint(forum)
+application.register_blueprint(panel)
 socketio.init_app(application)
 
 

@@ -1,0 +1,24 @@
+.voting {
+    width: 30vw;
+    overflow:hide;
+}
+
+
+.form {
+margin-left: auto;
+    margin-right: auto;
+    max-width: 40vw;
+    background-color: #ffcc00;
+    border: 1px solid gray;
+    border-radius: 5px;
+    padding: 10px;
+    margin-top: 10%;
+}
+
+
+.edit-btn {
+background:#199cff;
+border: none;
+border-radius: 10px;
+color:white;
+}
