@@ -167,6 +167,12 @@ def info_turnover():
                            description="Игровая справка для оператора турбины симулятора РБМК-1000.")
 
 
+@application.route("/reset_password")
+def reset_password():
+    return render_template("reset_password.html", title="Востановление пароля",
+                           description="=Востановление пароля для симулятора РБМК-1000. rbmk-1000.ru")
+
+
 @application.route("/delete/<room>", methods=["DELETE", "POST", "GET"])
 def delete_room(room):
     db_sess = db_session.create_session()

@@ -83,6 +83,9 @@ text-decoration:none;
     .t-on-desktop{
     min-width: 90vw;
 }
+    .tips {
+    width: 90vw;
+}
     .margin-div{
         margin-bottom: 60px;
     }
