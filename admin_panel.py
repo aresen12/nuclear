@@ -38,6 +38,7 @@ def main_page():
         db_sess = db_session.create_session()
         admin = db_sess.query(Admin).filter(Admin.id_user == current_user.id).first()
         if admin is None:
+            db_sess.close()
             return abort(405)
         admin.time_activiti = datetime.datetime.now()
         voting = Voting()
@@ -56,7 +57,8 @@ def main_page():
         action = new_action(2, current_user.id)
         db_sess.add(action)
         db_sess.commit()
-        return redirect("/")
+        db_sess.close()
+        return redirect("/panel")
 
 
 # permissions
@@ -126,13 +128,6 @@ def clear_reactor():
         return {"log": "Успешно"}
 
 
-@panel.route("/set_source/<source>")
-def set_source(source):
-    global source_meet
-    source_meet = source
-    return {"log": 200}
-
-
 @panel.route("/set_password_user", methods=["POST"])
 def set_password_user():
     data = request.get_json()
@@ -152,7 +147,6 @@ def set_password_user():
         db_sess.close()
         return {"log": f"Установлен временный пароль {password_temporary}"}
     return redirect("/login")
-
 
 
 @panel.route("/block_user", methods=["POST"])
@@ -310,10 +304,11 @@ def get_no_admin_html():
     db_sess = db_session.create_session()
     users = db_sess.query(User).all()
     admins = db_sess.query(Admin.id_user).all()
-    db_sess.close()
-    return {"users": [{"id": user.id, "name": user.name, "username": user.email} for user in users
+    res = {"users": [{"id": user.id, "name": user.name, "username": user.email} for user in users
                       if not (user.id in admins)]
             }
+    db_sess.close()
+    return res
 
 
 @panel.route("/add_new_admin", methods=["POST"])
