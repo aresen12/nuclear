@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block content %}
+<link href="/static/css/profile.css" rel="stylesheet" type="text/css">
+<link href="/static/css/info.css" rel="stylesheet" type="text/css">
+<div class="upper">
+    <h1 class="white-logo">Профиль пользователя</h1>
+
+    <div class="flex-on-desktop ">
+        <div class="b-c menu-div">
+            <a href="/profile " class="current-item">
+                <svg width="30" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="8" r="4"></circle>
+                    <path d="M4 21v-2a8 8 0 0 1 16 0v2"></path>
+                </svg>
+                Профиль</a>
+            <a href="/profile" class="item-menu">
+                <svg width="30" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M8 3h8v8a4 4 0 0 1-8 0zM8 5H3v3a5 5 0 0 0 5 5m8-8h5v3a5 5 0 0 1-5 5M12 15v5m-5 1h10"></path>
+                </svg>Достижения
+            </a> <a href="/edit/profile" class="item-menu">
+                <svg width="30" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M8 3h8v8a4 4 0 0 1-8 0zM8 5H3v3a5 5 0 0 0 5 5m8-8h5v3a5 5 0 0 1-5 5M12 15v5m-5 1h10"></path>
+                </svg>Редактировать профиль
+            </a>
+        </div>
+        <div class="left-cont">
+            <div class="b-c text-div">
+                <div class="flex-on-desktop">
+                    <div class="user-img">
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                             viewBox="0 0 128 128">
+                            <rect width="128" height="128"
+                                  rx="18" fill="#0B1C30"/>
+                            <circle cx="64" cy="64" r="52"
+                                    fill="none"
+                                    stroke="#1D4264"
+                                    stroke-width="1.5"/>
+
+                            <g fill="none"
+                               stroke="#279CF0"
+                               stroke-width="3"
+                               stroke-linecap="round"
+                               stroke-linejoin="round">
+                                <!-- Каска -->
+                                <path d="M43 52 A21 21 0 0 1 85 52
+             M38 52 H90
+             M64 31 V44"/>
+
+                                <!-- Голова -->
+                                <path d="M47 54 V62
+             A17 17 0 0 0 81 62 V54"/>
+                                <!-- Форма оператора -->
+                                <path d="M29 99 V92
+             Q29 80 50 78
+             L64 91 L78 78
+             Q99 80 99 92
+             V99 Z"/>
+                            </g>
+                        </svg>
+                    </div>
+                    <div class="r-m">
+                        <div class="white-logo logo2"> Имя {{current_user.name}}</div>
+                        <div class="white-logo"> username {{current_user.email}}</div>
+
+                        <div class="light-color">
+                            <div class="flex-div">
+                            <h5>Уровень {{level}}</h5>
+                            <h5 class="margin-left">{{current_user.points}} / {{(2 ** level) * 10}}</h5>
+                                </div>
+                <progress id="level_prog" value="{{(current_user.points / ((2 ** level) * 10)) * 100}}" max="100" class="progress"></progress>
+                </div>
+                    </div>
+                </div>
+                <div class="light-color">
+                </div>
+            </div>
+            <div class="b-c text-div w100">
+                <div class="white-logo logo2 ">Достижения</div>
+                <div class="flex-div main-ac">
+                    {% for item in items %}
+                    <div class="achievement-cont">
+                        <img src="/static/achievement/{{item.img}}" class="achievement-img">
+                        <div class="center-div light-color">{{text[item.type]}}</div>
+                    </div>
+                    {% endfor %}
+                    {% if items|length == 0 %}
+                    <div class="light-color"> У вас пока что нет достижений</div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

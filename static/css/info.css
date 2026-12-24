@@ -1,7 +1,7 @@
 .mini-img-div{
      background-image: url('/static/img/bg_main.png');
      width:75vw;
-    min-height: 90vh;
+    min-height: 100vh;
 }
 
 .margin-div{

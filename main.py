@@ -1,13 +1,15 @@
 import datetime
 import json
-
+import math
 from flask import Flask, request, render_template, redirect
 from forms.login_form import LoginForm
 from flask_login import LoginManager, login_user, login_required, logout_user, current_user
 from data import db_session
-from data.user import User
+from data.user import User, check_username
 from data.reactor import Reactor
+from data.achievement import Achievement, ach_text
 from forms.register_form import RegisterForm
+from forms.edit_form import EditForm
 from reactor import rs
 from wiki import wiki
 from forum import forum
@@ -92,6 +94,61 @@ def reqister():
         return redirect('/b/teach')
     return render_template('register.html', title='Регистрация', form=form, description='''Регистрация  в симуляторе РБМК.
 Присоединяйся к команде. Управляй АЭС.''')
+
+
+@application.route('/profile', methods=['GET', 'POST'])
+def profile():
+    if request.method == "GET":
+        if current_user.is_authenticated:
+            try:
+                level = math.log(current_user.points / 10, 2) + 1
+            except ValueError:
+                level = 0
+            progress = level % 100
+            level = int(level)
+            progress = int(progress)
+            db_sess = db_session.create_session()
+            items = db_sess.query(Achievement).filter(current_user.id == Achievement.id_user).all()
+            db_sess.close()
+            return render_template("profile.html", items=items, text=ach_text, level=level,
+                                   progress=progress)
+        return redirect("/login")
+
+
+@application.route('/edit/profile', methods=['GET', 'POST'])
+def edit_prof():
+    form = EditForm()
+    if not form.validate_on_submit():
+        if current_user.is_authenticated:
+            form.email.data = current_user.email
+            form.name.data = current_user.name
+            return render_template('edit_prof.html', title='Регистрация', form=form, description='''Регистрация  в симуляторе РБМК.
+            Присоединяйся к команде. Управляй АЭС.''')
+        return redirect("/login")
+    else:
+        if current_user.id is None:
+            return {"log": False}
+        db_sess = db_session.create_session()
+        user = db_sess.query(User).filter(User.id == current_user.id).first()
+        if user.email != form.email.data and (not check_username(db_sess=db_sess, username=form.email.data)):
+            db_sess.close()
+            return render_template('edit_prof.html', title='Регистрация', form=form,
+                                   description='''Регистрация  в симуляторе РБМК.
+                        Присоединяйся к команде. Управляй АЭС.''', message="Такой пользователь уже есть", )
+
+        if form.password.data.strip() != "":
+            if user.check_password(form.password.data):
+                user.set_password(form.password_again.data)
+            else:
+                db_sess.close()
+                return render_template('edit_prof.html', title='Регистрация', form=form,
+                                       description='''Регистрация  в симуляторе РБМК.
+            Присоединяйся к команде. Управляй АЭС.''', message="Неверный пароль",)
+        user.email = form.email.data
+        user.name = form.name.data
+        db_sess.commit()
+        db_sess.close()
+        return redirect("/profile")
 
 
 @application.route("/main", methods=["GET"])

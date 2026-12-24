@@ -19,7 +19,7 @@ class Game{
   },
   "3": {
     "title": "Стабилизация мощности",
-    "text": "Удержать реактор на мощности 3200 Мвт",
+    "text": "Удержать реактор на мощности 3200 Мвт в течении 30 с.",
     "points": 80,
     "time": 600,
     "time_work": 30,
@@ -84,6 +84,7 @@ class Game{
                 this.time_work++;
                 if (this.time_work >= this.tasks[this.id_task]["time_work"] && !this.win){
                     send_win();
+                    send_ach(game.id_task);
                 reactor.pause = true;
                 game_win("", this.tasks[this.id_task]["points"], (this.time_work / 60).toFixed(0));
                 }
@@ -167,6 +168,22 @@ class Game{
         showdivFlex("game_process");
 //        clear_and_write_text_task(this.tasks[id_task]["text"])
     }
+}
+
+
+function send_ach(numer){
+    $.ajax({
+    url: '/b/send_ach',
+    type: 'POST',
+    dataType: 'json',
+    contentType:'application/json',
+    data: JSON.stringify({"numer": numer}),
+    success: function(json){
+        },
+    error: function(err) {
+        console.error(err);
+    }
+});
 }
 
 

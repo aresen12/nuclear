@@ -30,3 +30,23 @@ class User(SqlAlchemyBase, UserMixin, SerializerMixin):
 
     def __repr__(self):
         return self.name, self.email
+
+
+protected_words = ["admin", "", "rbmk-1000.ru"]
+protected_symbols = ["$", '%', ' ', '#', '+', "=", "/", ':', ';', '"', "'", '{', "}", "|", '!', "`", "-"]
+
+
+def check_username(username, db_sess):
+    lower_u = username.lower()
+    if len(lower_u) > 20:
+        return False
+    if lower_u in protected_words:
+        return False
+    for p_symbol in protected_symbols:
+        if p_symbol in lower_u:
+            return False
+    users = db_sess.query(User).all()
+    for user in users:
+        if user.email.lower() == lower_u:
+            return False
+    return True
