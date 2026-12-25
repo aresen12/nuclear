@@ -40,6 +40,10 @@
     accent-color:blue;
 }
 
+.achievement-img{
+    display: flex;
+}
+
 .margin-left{
     margin-left: auto;
 }
