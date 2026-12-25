@@ -8,6 +8,9 @@ class Teacher{
     }
 
     update(){
+        if (this.reactor.physical.thermal_power / 1e6 > 3200){
+            send_ach(10);
+        }
         if (this.step == 2){
             alert_block("p_syz");
             if (this.reactor.chosen.length != 0){
@@ -127,8 +130,11 @@ class Teacher{
             this.toolip.push("bs1_cont_toolip");
         }else if (this.step == 18){
             this.clear_toolip();
+            document.getElementById("game_select_d").style.display = "block";
             display_viyt_info();
         }else if (this.step == 19){
+            send_ach(9);
+            console.log("test")
             display_end();
         } else if (this.step == 20){
             document.getElementById("select").style.display = "block";

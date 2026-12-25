@@ -143,7 +143,7 @@ def edit_prof():
                 db_sess.close()
                 return render_template('edit_prof.html', title='Регистрация', form=form,
                                        description='''Регистрация  в симуляторе РБМК.
-            Присоединяйся к команде. Управляй АЭС.''', message="Неверный пароль",)
+            Присоединяйся к команде. Управляй АЭС.''', message="Неверный пароль", )
         user.email = form.email.data
         user.name = form.name.data
         db_sess.commit()
@@ -248,8 +248,16 @@ def skala(id_bsm):
     file = open("db/errors.json")
     errors = file.read()
     file.close()
+    db_sess = db_session.create_session()
+    if current_user.is_authenticated:
+        achievement = db_sess.query(Achievement.type).filter(current_user.id == Achievement.id_user).all()
+        achievement = [_[0] for _ in achievement]
+    else:
+        achievement = []
+    db_sess.close()
     return render_template("skala.html", errors=errors, title="Скала", id_reactor=id_bsm,
-                           description='Система центролизованного  контроля "Скала". Симулятор РБМК-1000.')
+                           description='Система центролизованного  контроля "Скала". Симулятор РБМК-1000.',
+                           achievement=achievement)
 
 
 @application.route("/save_game", methods=["POST"])

@@ -51,6 +51,7 @@ class Game{
   }
 }
         this.type = type;
+        this.achievement = [];
         this.check_parament_end = this.tasks[1]["check_parament_end"];
         this.inaccuracy = inaccuracy;
         this.id_task = 0;
@@ -73,6 +74,7 @@ class Game{
     }
 
     update(reactor){
+
         if (this.type != 3 && !reactor.pause && this.id_task != 0){
             this.global_time++;
             if (this.check_end_game(reactor)){
@@ -172,18 +174,20 @@ class Game{
 
 
 function send_ach(numer){
-    $.ajax({
-    url: '/b/send_ach',
-    type: 'POST',
-    dataType: 'json',
-    contentType:'application/json',
-    data: JSON.stringify({"numer": numer}),
-    success: function(json){
-        },
-    error: function(err) {
-        console.error(err);
+    if (!game.achievement.includes(numer)){
+        game.achievement.push(numer);
+        $.ajax({
+            url: '/b/send_ach',
+            type: 'POST',
+            dataType: 'json',
+            contentType:'application/json',
+            data: JSON.stringify({"numer": numer}),
+            success: function(json){},
+            error: function(err) {
+                console.error(err);
+        }
+        });
     }
-});
 }
 
 

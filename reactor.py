@@ -26,6 +26,11 @@ s = [
 def bsm(id_re):
     db_sess = db_session.create_session()
     try:
+        if current_user.is_authenticated:
+            achievement = db_sess.query(Achievement.type).filter(current_user.id == Achievement.id_user).all()
+            achievement = [_[0] for _ in achievement]
+        else:
+            achievement = []
         r = int(id_re)
         room = db_sess.query(Reactor).filter(Reactor.id == r).first()
         if room is None:
@@ -35,7 +40,8 @@ def bsm(id_re):
         if room.private and (not current_user.is_authenticated or (current_user.id != room.main_player)):
             db_sess.close()
             return render_template("check_private.html", title="Блочный щит управления",
-                                   description="Приватный Блочный щит управления РБМК-1000", id_re=id_re)
+                                   description="Приватный Блочный щит управления РБМК-1000", id_re=id_re,
+                                   achievement=achievement)
         type_game = room.mode
     except ValueError:
         r = id_re
@@ -44,7 +50,8 @@ def bsm(id_re):
             type_game = 2
     db_sess.close()
     return render_template("BSM.html", s=s, id_reactor=r, copy=False, type_game=type_game,
-                           title="Блочный щит управления", description="Блочный щит управления РБМК-1000")
+                           title="Блочный щит управления", description="Блочный щит управления РБМК-1000",
+                           achievement=achievement)
 
 
 @rs.route("/send_ach", methods=["POST"])
@@ -53,8 +60,11 @@ def send_ach():
         data = request.get_json()
         db_sess = db_session.create_session()
         last = db_sess.query(Achievement.type).filter(current_user.id == Achievement.id_user).all()
+        user = db_sess.get(User, current_user.id)
+        last = [_[0] for _ in last]
         if not (data["numer"] in last):
             ach = new_ach(current_user.id, data["numer"])
+            user.points += ach.points
             db_sess.add(ach)
             db_sess.commit()
         db_sess.close()
@@ -64,23 +74,35 @@ def send_ach():
 @rs.route("/user/<id_re>")
 def bsm_user(id_re):
     db_sess = db_session.create_session()
+    if current_user.is_authenticated:
+        achievement = db_sess.query(Achievement.type).filter(current_user.id == Achievement.id_user).all()
+        achievement = [_[0] for _ in achievement]
+    else:
+        achievement = []
     try:
         r = int(id_re)
         room = db_sess.query(Reactor).filter(Reactor.id == r).first()
         if room.private and (not current_user.is_authenticated or (current_user.id != room.main_player)):
             db_sess.close()
             return render_template("check_private.html", title="Блочный щит управления",
-                                   description="Приватный Блочный щит управления РБМК-1000", id_re=id_re)
+                                   description="Приватный Блочный щит управления РБМК-1000", id_re=id_re,
+                                   achievement=achievement)
     except ValueError:
         pass
     db_sess.close()
     return render_template("BSM.html", s=s, id_reactor=int(id_re), copy=True,
-                           title="Блочный щит управления", description="Блочный щит управления РБМК-1000")
+                           title="Блочный щит управления", description="Блочный щит управления РБМК-1000",
+                           achievement=achievement)
 
 
 @rs.route("/private/main/<id_re>", methods=["POST"])
 def bsm_private(id_re):
     db_sess = db_session.create_session()
+    if current_user.is_authenticated:
+        achievement = db_sess.query(Achievement.type).filter(current_user.id == Achievement.id_user).all()
+        achievement = [_[0] for _ in achievement]
+    else:
+        achievement = []
     try:
         r = int(id_re)
         room = db_sess.query(Reactor).filter(Reactor.id == r).first()
@@ -95,10 +117,12 @@ def bsm_private(id_re):
             type_game = room.mode
             db_sess.close()
             return render_template("BSM.html", s=s, id_reactor=r, copy=copy, type_game=type_game,
-                                   title="Блочный щит управления", description="Блочный щит управления РБМК-1000")
+                                   title="Блочный щит управления", description="Блочный щит управления РБМК-1000",
+                                   achievement=achievement)
         db_sess.close()
         return render_template("check_private.html", title="Блочный щит управления",
-                               description="Приватный Блочный щит управления РБМК-1000", id_re=id_re)
+                               description="Приватный Блочный щит управления РБМК-1000", id_re=id_re,
+                               achievement=achievement)
 
     except ValueError:
         db_sess.close()

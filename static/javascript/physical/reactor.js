@@ -319,6 +319,21 @@ class Reactor {
         this.check_broke();
         setup_UI(this);
         rc.update();
+         let p = this.physical.thermal_power / 1e6;
+        if (p.toFixed(0) >= 1){
+
+            if (p.toFixed(0) == 1){
+                send_ach(11);
+            } else if (p.toFixed(0) == 5){
+                send_ach(20);
+            }else if (p.toFixed(0) >= 3200){
+                send_ach(6);
+            }
+
+            if (this.time < 60 && p > 3300 && game.type == 3){
+                send_ach(23);
+            }
+        }
 
     }
 }

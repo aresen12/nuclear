@@ -31,6 +31,7 @@ class Turnover{
 
 
     break_t(){
+        send_ach(13);
         this.broken = true;
         this.work = false;
         this.g_max = 0;
@@ -79,6 +80,10 @@ class Turnover{
         } else if (this.work && this.obr >= 3000){
             if (current_g >= 272.41){
                 this.w_e = (current_g - 272.41) / 4.71;
+                send_ach(12);
+                if (this.w_e >= 500){
+                    send_ach(21);
+                }
             } else{
                 re.az.temporary_alert.push(new TemporaryAlert(`m_down_${this.id_turnover}`, 1));
                 this.w_e = 0;

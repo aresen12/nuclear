@@ -375,12 +375,14 @@ class Az{
             red_alert("az_call");
             if (!manual){
                 setTimeout(() => {
+                    send_ach(14);
                     this.az_5 = true;
                     if (this.ar){
                         this.turn_on_or_down_ar();
                     }
                 }, 2000);
             } else {
+                send_ach(16);
                 this.az_5 = true;
                 if (this.ar){
                         this.turn_on_or_down_ar();
@@ -476,6 +478,7 @@ class Az{
         let viyb = [];
         let viyr = [];
         let viyt = [];
+
         if (this.reactor.physical.thermal_power / 1e6 > 3205){
             viyr.push("alert_power_q");
             if (this.reactor.physical.thermal_power / 1e6 >= 3250){

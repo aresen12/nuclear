@@ -77,13 +77,13 @@
                 <div class="light-color">
                 </div>
             </div>
-            <div class="b-c text-div w100">
+            <div class="b-c text-div w100 " >
                 <div class="white-logo logo2 ">Достижения</div>
                 <div class="flex-div main-ac">
                     {% for item in items %}
                     <div class="achievement-cont">
-                        <img src="/static/achievement/{{item.img}}" class="achievement-img">
-                        <div class="center-div light-color">{{text[item.type]}}</div>
+                        <img src="/static/img/achievement/{{text[item.type][2]}}" class="achievement-img">
+                        <div class="center-div light-color">{{text[item.type][0]}}</div>
                     </div>
                     {% endfor %}
                     {% if items|length == 0 %}

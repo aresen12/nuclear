@@ -109,5 +109,13 @@ class Skala{
 }
 
 
-
+function copyToClipboard(id_m) {
+send_ach(24);
+    try{
+    var t = document.getElementById(id_m).value.trim();
+    navigator.clipboard.writeText(t);
+    } catch(e){
+        console.log("http")
+    }
+}
 
