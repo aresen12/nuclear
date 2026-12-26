@@ -7,7 +7,7 @@ from flask_login import LoginManager, login_user, login_required, logout_user, c
 from data import db_session
 from data.user import User, check_username
 from data.reactor import Reactor
-from data.achievement import Achievement, ach_text
+from data.achievement import Achievement, ach_text, group
 from forms.register_form import RegisterForm
 from forms.edit_form import EditForm
 from reactor import rs
@@ -96,6 +96,17 @@ def reqister():
 Присоединяйся к команде. Управляй АЭС.''')
 
 
+@application.route('/my_ach', methods=['GET', 'POST'])
+def my_ach():
+    if current_user.is_authenticated:
+        db_sess = db_session.create_session()
+        items = db_sess.query(Achievement.type).filter(current_user.id == Achievement.id_user).all()
+        items = [_[0] for _ in items]
+        db_sess.close()
+        return render_template("my_ach.html", title="Мои достижения", items=items, text=ach_text, group=group)
+    return redirect("/login")
+
+
 @application.route('/profile', methods=['GET', 'POST'])
 def profile():
     if request.method == "GET":
@@ -104,14 +115,12 @@ def profile():
                 level = math.log(current_user.points / 10, 2) + 1
             except ValueError:
                 level = 0
-            progress = level % 100
             level = int(level)
-            progress = int(progress)
             db_sess = db_session.create_session()
             items = db_sess.query(Achievement).filter(current_user.id == Achievement.id_user).all()
             db_sess.close()
             return render_template("profile.html", items=items, text=ach_text, level=level,
-                                   progress=progress)
+                                   )
         return redirect("/login")
 
 

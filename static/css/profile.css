@@ -44,6 +44,24 @@
     display: flex;
 }
 
+.global-menu-blue{
+    border-radius: 30px;
+     background:#010f23;
+    width: 40vw;
+    height: 60vh;
+    padding: 10px;
+}
+
+.z-a{
+    background-color: rgba(0, 0, 0, 0.4);
+    position: absolute;
+    border-radius: 10px;
+    width: 10vw;
+    height: 12vw;
+}
+
+
+
 .margin-left{
     margin-left: auto;
 }
