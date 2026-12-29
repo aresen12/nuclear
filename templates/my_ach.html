@@ -53,7 +53,7 @@
                     <div class=" main-ac">
                     {% for ach in item["list"] %}
                         {% if ach in items %}
-                    <div class="achievement-cont"  onclick="show_ach_text('{{text[ach][1]}}')">
+                    <div class="achievement-cont {{item['class']}}" style="" onclick="show_ach_text('{{text[ach][1]}}')">
                         <img src="/static/img/achievement/{{text[ach][2]}}" class="achievement-img center-div">
                         <div class="center-div light-color">{{text[ach][0]}}</div>
                     </div>

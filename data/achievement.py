@@ -23,9 +23,9 @@ class Achievement(SqlAlchemyBase, UserMixin, SerializerMixin):
         return f'{self.text}, {self.time}'
 
 
-group = [{"title": "Обычные", "list": [9, 10, 11, 12, 13, 14, 15, 16, 17]},
-         {"title": "Необычные", "list": [1, 20, 21, 23, 24]},
-         {"title": "Редкие", "list": [6, 3]},
+group = [{"title": "Обычные", "list": [9, 10, 11, 12, 13, 14, 15, 16, 17], "class": "usual"},
+         {"title": "Необычные", "list": [1, 20, 21, 23, 24], "class": "unusual"},
+         {"title": "Редкие", "list": [6, 3], "class": "rare"},
          ]
 
 
