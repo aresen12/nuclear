@@ -2,6 +2,7 @@ function show_ach_text(text){
     let g_m = document.getElementById("g_m");
     document.getElementById("text").textContent = text;
     g_m.style.display = "block";
+    window.location.hash = "#";
     window.location.hash = "#global";
 }
 
@@ -30,7 +31,7 @@ function send_ach(numer){
                 let div = document.getElementById("ach" + numer);
                 let html = `<div>${div.innerHTML}</div>`;
                 div.remove();
-                cont.innerHTML = html;
+                cont.innerHTML += html;
             },
             error: function(err) {
 

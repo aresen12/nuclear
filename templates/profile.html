@@ -35,7 +35,8 @@
                                   L381.9,209.210475 L384,209.210475 Z M370.35,209.51395 L378.7731,201.64513
                                   L380.4048,203.643172 L371.88195,212.147332
                                  L370.35,212.147332 L370.35,209.51395 Z M368.25,214.105237 L372.7818,214.105237
-                                  L383.18415,203.64513 L378.8298,199 L368.25,208.687714 L368.25,214.105237 Z" id="edit_cover-[#1481]"></path>
+                                  L383.18415,203.64513 L378.8298,199 L368.25,208.687714 L368.25,214.105237 Z"
+                                      id="edit_cover-[#1481]"></path>
                             </g>
                         </g>
                     </g>
@@ -93,7 +94,7 @@
                 <div class="white-logo logo2 ">Достижения</div>
                 <div id="ach_cont" class="flex-div main-ac">
                     {% for item in items %}
-                    <div class="achievement-cont"  onclick="show_ach_text('{{text[item][1]}}')">
+                    <div class="achievement-cont" onclick="show_ach_text('{{text[item][1]}}')">
                         <img src="/static/img/achievement/{{text[item][2]}}" class="achievement-img center-div">
                         <div class="center-div light-color">{{text[item][0]}}</div>
                     </div>
@@ -106,31 +107,33 @@
             </div>
             <div class="b-c text-div">
                 <div>
-                    <div  class="white-logo logo2 ">Ежедневные достижения</div>
+                    <div class="white-logo logo2 ">Календарные достижения</div>
                     {% for ach in calendar_ach %}
-                        {% if not ach in items %}
-                        <div id="ach{{ach}}" class="achievement-cont"  onclick="show_ach_text('{{text[ach][1]}}')">
+                    {% if not ach in items %}
+                    <div id="ach{{ach}}" class="achievement-cont" onclick="show_ach_text('{{text[ach][1]}}')">
                         <img src="/static/img/achievement/{{text[ach][2]}}" class="achievement-img center-div">
                         <div class="center-div light-color">{{text[ach][0]}}</div>
-                            <button id="btn_a{{ach}}" onclick="send_ach({{ach}})" class="btn btn-primary">Забрать</button>
+                        <button id="btn_a{{ach}}" onclick="send_ach({{ach}})" class="btn btn-primary center-div">
+                            Забрать
+                        </button>
                     </div>
                     {% endif %}
                     {% endfor %}
 
                 </div>
                 {% if calendar_ach|length == 0 %}
-                    <div class="light-color"> Пока ничего нет</div>
-                    {% endif %}
+                <div class="light-color"> Пока ничего нет</div>
+                {% endif %}
             </div>
         </div>
     </div>
 </div>
 <div class="z-d" style="display:none;" id="g_m">
 
-    <div  id="global" class="center-div global-menu-blue b-c light-color ">
+    <div id="global" class="center-div global-menu-blue b-c light-color ">
         <h1 class="white-logo">Описание достижения</h1>
         <div id="text" style="height: 30vh;"></div>
-       <button class="btn btn-primary center-div close-ach" onclick="showdiv1('g_m')">Закрыть</button>
+        <button class="btn btn-primary center-div close-ach" onclick="showdiv1('g_m')">Закрыть</button>
     </div>
 
 </div>

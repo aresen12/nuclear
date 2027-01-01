@@ -9,7 +9,7 @@
 }
 
 .w100{
-    width: 70vw;
+    min-width: 70vw;
 }
 
 .r-m{
@@ -74,9 +74,19 @@ progress::-webkit-progress-value {
     }
 
     .achievement-cont{
-    width: 83vw;
-    height: fit-content;
+    width: 38vw;
+    min-height: 43vw;
     margin: 3px;
 }
+    .z-a{
+        width: 37vw;
+        min-height: 43vw;
+    }
 
+    .global-menu-blue{
+        position: relative;
+        top: 10vh;
+        width: 90vw;
+        height: 50vh;
+    }
 }
