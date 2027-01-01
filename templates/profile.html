@@ -91,17 +91,36 @@
             </div>
             <div class="b-c text-div w100 ">
                 <div class="white-logo logo2 ">Достижения</div>
-                <div class="flex-div main-ac">
+                <div id="ach_cont" class="flex-div main-ac">
                     {% for item in items %}
-                    <div class="achievement-cont"  onclick="show_ach_text('{{text[item.type][1]}}')">
-                        <img src="/static/img/achievement/{{text[item.type][2]}}" class="achievement-img center-div">
-                        <div class="center-div light-color">{{text[item.type][0]}}</div>
+                    <div class="achievement-cont"  onclick="show_ach_text('{{text[item][1]}}')">
+                        <img src="/static/img/achievement/{{text[item][2]}}" class="achievement-img center-div">
+                        <div class="center-div light-color">{{text[item][0]}}</div>
                     </div>
                     {% endfor %}
                     {% if items|length == 0 %}
                     <div class="light-color"> У вас пока что нет достижений</div>
                     {% endif %}
                 </div>
+
+            </div>
+            <div class="b-c text-div">
+                <div>
+                    <div  class="white-logo logo2 ">Ежедневные достижения</div>
+                    {% for ach in calendar_ach %}
+                        {% if not ach in items %}
+                        <div id="ach{{ach}}" class="achievement-cont"  onclick="show_ach_text('{{text[ach][1]}}')">
+                        <img src="/static/img/achievement/{{text[ach][2]}}" class="achievement-img center-div">
+                        <div class="center-div light-color">{{text[ach][0]}}</div>
+                            <button id="btn_a{{ach}}" onclick="send_ach({{ach}})" class="btn btn-primary">Забрать</button>
+                    </div>
+                    {% endif %}
+                    {% endfor %}
+
+                </div>
+                {% if calendar_ach|length == 0 %}
+                    <div class="light-color"> Пока ничего нет</div>
+                    {% endif %}
             </div>
         </div>
     </div>
@@ -115,5 +134,6 @@
     </div>
 
 </div>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
 <script src="/static/javascript/profile.js"></script>
 {% endblock %}

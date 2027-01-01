@@ -449,8 +449,8 @@ function setup_UI(reactor){
     document.getElementById("ozr").value = reactor.physical.ozr.toFixed(1);
     document.getElementById("grafit_temp").value = reactor.physical.graphite_temp.toFixed(0);
 //    Турбины
-    document.getElementById("w_e1").value = reactor.t1.w_e;
-    document.getElementById("w_e2").value = reactor.t2.w_e;
+    document.getElementById("w_e1").value = reactor.t1.w_e.toFixed(1);
+    document.getElementById("w_e2").value = reactor.t2.w_e.toFixed(1);
     document.getElementById("T_reactor").value = reactor.physical.outlet_temp.toFixed(0);
     document.getElementById("obr_t1").value = reactor.t1.obr;
     document.getElementById("obr_t2").value = reactor.t2.obr;

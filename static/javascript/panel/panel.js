@@ -17,6 +17,25 @@ function delete_user(delete_id){
 }
 
 
+function add_ach(delete_id){
+    var password = document.getElementById("d"+ delete_id).value;
+    $.ajax({
+        url: '/panel/add_ach_user',
+        type: 'POST',
+        dataType: 'json',
+        contentType:'application/json',
+        data: JSON.stringify({"user_id": delete_id, "numer": password}),
+        success: function(json_data){
+            alert("успешно")
+        },
+        error: function(err) {
+            alert("Наверное пароль не правильный")
+            console.error(err);
+        }
+    });
+}
+
+
 function reset_user_password(delete_id){
     var password = document.getElementById("password").value;
     $.ajax({

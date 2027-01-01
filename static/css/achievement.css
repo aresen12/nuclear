@@ -1,0 +1,100 @@
+.usual{
+    --rarity: #005fcc;
+    border: 1px solid color-mix(in srgb, var(--rarity) 47%, #122233);
+    border-radius: 10px;
+    background: linear-gradient(180deg,color-mix(in srgb,var(--rarity) 15%,#101f31),#002137);
+}
+
+.unusual{
+        --rarity: #00fa9a;
+    border: 1px solid color-mix(in srgb,var(--rarity) 47%,#122233);
+    border-radius: 10px;
+    background: linear-gradient(180deg,color-mix(in srgb,var(--rarity) 15%,#101f31),#010f23);
+}
+
+.rare{
+    --rarity: #0075eb;
+    border: 1px solid color-mix(in srgb,var(--rarity) 47%,#122233);
+    border-radius: 10px;
+    background: linear-gradient(180deg,color-mix(in srgb,var(--rarity) 15%,#101f31),#010f23);
+}
+
+.leg{
+    --rarity: #FFCB62;
+    border: 1px solid color-mix(in srgb,var(--rarity) 47%,#122233);
+    border-radius: 10px;
+    background: linear-gradient(180deg,color-mix(in srgb,var(--rarity) 20%,#101f31),#010f23);
+}
+.epic{
+        --rarity: #BE94FF;
+    border: 1px solid color-mix(in srgb,var(--rarity) 47%,#122233);
+    border-radius: 10px;
+    background: linear-gradient(180deg,color-mix(in srgb,var(--rarity) 20%,#101f31),#010f23);
+}
+
+.rare-text{
+    color: #0075eb;
+    font-size: 15px;
+}
+
+.usual-text{
+    color: #005fcc;
+    font-size: 15px;
+}
+
+.usual-name{
+    color: #005fcc;
+    font-size: 15px;
+    border-right: 1 px solid  #005fcc;
+    padding-right: 20px;
+}
+
+.mif{
+        --rarity: #FF6675;
+         background: linear-gradient(180deg,color-mix(in srgb,var(--rarity) 15%,#101f31),#010f23);
+     border: 1px solid color-mix(in srgb,var(--rarity) 47%,#122233);
+    border-radius: 10px;
+}
+
+.rare-name{
+    color: #0075eb;
+    font-size: 15px;
+    border-right: 1 px solid  #0075eb;
+    padding-right: 20px;
+}
+
+.usual-name{
+    color: #005fcc;
+    font-size: 15px;
+    border-right: 1 px solid  #005fcc;
+    padding-right: 20px;
+}
+
+
+.alert-ach{
+    position: absolute;
+    width: 360px;
+    height: 100px;
+    color: white;
+    padding: 10px;
+    bottom: 10px;
+}
+
+.title-ach{
+    margin: 0;
+}
+
+.close-btn{
+    background: none;
+    text-align: right;
+    margin-left: auto;
+    border: none;
+}
+
+.icon-ach{
+    width: 60px;
+    height: 60px;
+    margin-bottom: auto;
+    margin-top: auto;
+    margin-right: 20px;
+}

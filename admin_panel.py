@@ -11,6 +11,7 @@ from data.admin_voting import Voting
 import datetime
 from config import password_temporary
 from data.reactor import Reactor
+from data.achievement import Achievement, new_ach
 
 panel = Blueprint('admin_panel', __name__, url_prefix='/panel')
 
@@ -103,6 +104,28 @@ def delete_reactor():
         action = new_action(7, current_user.id, user_id=data["reactor_id"])
         db_sess.delete(user)
         db_sess.add(action)
+        db_sess.commit()
+        db_sess.close()
+        return {"log": "Успешно"}
+
+
+@panel.route("/add_ach_user", methods=["POST"])
+def add_ach_user():
+    data = request.get_json()
+    if current_user.is_authenticated:
+        db_sess = db_session.create_session()
+        admin = db_sess.query(Admin).filter(Admin.id_user == current_user.id).first()
+        if admin is None:
+            db_sess.close()
+            return abort(400)
+            # не помню коды точно bad req
+        admin.time_activiti = datetime.datetime.now()
+        ach = new_ach(data["user_id"], data["numer"])
+        action = new_action(7, current_user.id, user_id=data["user_id"])
+        user = db_sess.get(User, data["user_id"])
+        user.points += ach.points
+        db_sess.add(action)
+        db_sess.add(ach)
         db_sess.commit()
         db_sess.close()
         return {"log": "Успешно"}

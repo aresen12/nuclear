@@ -5,9 +5,9 @@ from data import db_session
 from data.user import User
 from data.reactor import Reactor
 from flask_login import current_user
-from flask_socketio import emit
+
 import json
-from data.achievement import new_ach, Achievement
+from data.achievement import new_ach, Achievement, ach_text
 
 rs = Blueprint('simylator', __name__, url_prefix='/b')
 s = [
@@ -52,6 +52,26 @@ def bsm(id_re):
     return render_template("BSM.html", s=s, id_reactor=r, copy=False, type_game=type_game,
                            title="Блочный щит управления", description="Блочный щит управления РБМК-1000",
                            achievement=achievement)
+
+
+def get_game(id_room):
+    db_sess = db_session.create_session()
+    reactor = db_sess.query(Reactor).filter(Reactor.id == int(id_room)).first()
+    if current_user.is_authenticated and reactor.main_player == current_user.id:
+        reactor.activiti = True
+        db_sess.commit()
+    data = reactor.data_json
+    db_sess.close()
+    return json.loads(data)
+
+
+@rs.route("/load_game/<id_room>")
+def load_game(id_room):
+    data = get_game(id_room)
+    return {
+        "game": data,
+        "ach": ach_text,
+    }
 
 
 @rs.route("/send_ach", methods=["POST"])

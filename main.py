@@ -1,6 +1,7 @@
 import datetime
 import json
 import math
+import csv
 from flask import Flask, request, render_template, redirect
 from forms.login_form import LoginForm
 from flask_login import LoginManager, login_user, login_required, logout_user, current_user
@@ -16,11 +17,35 @@ from forum import forum
 from events_io import socketio
 from config import port, db_name, host, debug
 from admin_panel import panel
+from apscheduler.schedulers.background import BackgroundScheduler
+from apscheduler.triggers.cron import CronTrigger
 
 application = Flask(__name__)
 application.config['SECRET_KEY'] = 'certificate'
 login_manager = LoginManager()
 login_manager.init_app(application)
+scheduler = BackgroundScheduler()
+calendar_ach = []
+
+
+def update_calender_ach():
+    calendar_ach.clear()
+    file = open("db/date_ach.csv")
+    c_data = datetime.date.today()
+    c_data = c_data.strftime("%d.%m")
+    reader = csv.DictReader(file, delimiter=";")
+    for row in reader:
+        if row["date"] == c_data:
+            calendar_ach.append(int(row["id"]))
+    file.close()
+
+
+scheduler.add_job(
+    func=update_calender_ach,
+    trigger=CronTrigger(hour=0, minute=0),
+    id="daily_ach",
+    replace_existing=True
+)
 
 
 @login_manager.user_loader
@@ -44,6 +69,8 @@ application.register_blueprint(wiki)
 application.register_blueprint(forum)
 application.register_blueprint(panel)
 socketio.init_app(application)
+update_calender_ach()
+print(calendar_ach)
 
 
 @application.route('/login', methods=['GET', 'POST'])
@@ -117,9 +144,11 @@ def profile():
                 level = 0
             level = int(level)
             db_sess = db_session.create_session()
-            items = db_sess.query(Achievement).filter(current_user.id == Achievement.id_user).all()
+            items = db_sess.query(Achievement.type).filter(current_user.id == Achievement.id_user).all()
+            items = [_[0] for _ in items]
             db_sess.close()
             return render_template("profile.html", items=items, text=ach_text, level=level,
+                                   calendar_ach=calendar_ach
                                    )
         return redirect("/login")
 
@@ -278,18 +307,6 @@ def save_to_db():
     db_sess.commit()
     db_sess.close()
     return {"log": 200}
-
-
-@application.route("/get_game/<id_room>")
-def get_game(id_room):
-    db_sess = db_session.create_session()
-    reactor = db_sess.query(Reactor).filter(Reactor.id == int(id_room)).first()
-    if current_user.is_authenticated and reactor.main_player == current_user.id:
-        reactor.activiti = True
-        db_sess.commit()
-    data = reactor.data_json
-    db_sess.close()
-    return json.loads(data)
 
 
 @application.route("/info/freeze")

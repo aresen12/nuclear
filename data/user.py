@@ -1,3 +1,5 @@
+import datetime
+
 import sqlalchemy
 from flask_login import UserMixin
 from data.db_session import SqlAlchemyBase
@@ -15,6 +17,7 @@ class User(SqlAlchemyBase, UserMixin, SerializerMixin):
     points = sqlalchemy.Column(sqlalchemy.Integer, nullable=True, default=0)
     email = sqlalchemy.Column(sqlalchemy.String,
                               index=True, unique=True, nullable=True)
+    reg_date = sqlalchemy.Column(sqlalchemy.String,  nullable=True, default=datetime.datetime.now)
 
     def set_password(self, password):
         salt = "5gz"

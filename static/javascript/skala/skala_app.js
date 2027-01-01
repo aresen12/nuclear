@@ -171,3 +171,4 @@ function ui_sek_power(sek){
         }
     }
 }
+

@@ -167,14 +167,16 @@ function load_game_from_db(){
         return;
     }
     $.ajax({
-    url: `/get_game/${room_id}`,
+    url: `/b/load_game/${room_id}`,
     type: 'GET',
     dataType: 'json',
     contentType:'application/json',
     success: function(json){
         console.log(json);
         if (json){
-            load_data_DB(json);
+            console.log(json["ach"]);
+            game.ach_text = json["ach"];
+            load_data_DB(json["game"]);
             setup_UI(re);
             show_mnemo(re);
         } else {

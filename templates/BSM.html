@@ -7,6 +7,7 @@
     <link href="/static/css/bsm.css" rel="stylesheet" type="text/css">
     <link href="/static/css/buttons.css" rel="stylesheet" type="text/css">
     <link rel="icon" href="/static/img/main.ico">
+    <link href="/static/css/achievement.css" rel="stylesheet" type="text/css">
 </head>
 <body id="all" style="overflow-y:hidden;">
 <div class="up-panel-settings my-font">
@@ -1551,6 +1552,7 @@
         </div>
     </div>
 </div>
+<div id="alert_cont"></div>
 </body>
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.js"></script>
@@ -1582,9 +1584,7 @@
     rc = new RC(false)
     re = new Reactor();
     game = new Game({{type_game}});
-     if (game.type == 3 || game.type == 1){
-            load_game_from_db();
-        }
+    load_game_from_db();
     show_mnemo(re);
 </script>
 <script src="/static/javascript/socketio.js"></script>
@@ -1599,9 +1599,7 @@
 {% endif %}
 <script>
     game.achievement = {{achievement}};
-    if (game.type == 3 || game.type == 1){
-        load_game_from_db();
-    }
+    load_game_from_db();
 setInterval(() => {
     re.update();
     game.update(re);

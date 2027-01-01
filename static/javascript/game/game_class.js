@@ -52,11 +52,12 @@ class Game{
 }
         this.type = type;
         this.achievement = [];
+        this.ach_text = {};
         this.check_parament_end = this.tasks[1]["check_parament_end"];
         this.inaccuracy = inaccuracy;
         this.id_task = 0;
         this.time_work = 0;
-        this.global_time = 0
+        this.global_time = 0;
         if (this.type == 0){
             select_game_menu();
         } else if (this.type == 2){
@@ -74,8 +75,10 @@ class Game{
     }
 
     update(reactor){
-
         if (this.type != 3 && !reactor.pause && this.id_task != 0){
+            if (re.rdg1.work && re.rdg2.work){
+                send_ach(22);
+            }
             this.global_time++;
             if (this.check_end_game(reactor)){
                 game_over("Проиграли");
@@ -170,40 +173,6 @@ class Game{
         showdivFlex("game_process");
 //        clear_and_write_text_task(this.tasks[id_task]["text"])
     }
-}
-
-
-function send_ach(numer){
-    if (!game.achievement.includes(numer)){
-        game.achievement.push(numer);
-        $.ajax({
-            url: '/b/send_ach',
-            type: 'POST',
-            dataType: 'json',
-            contentType:'application/json',
-            data: JSON.stringify({"numer": numer}),
-            success: function(json){},
-            error: function(err) {
-                console.error(err);
-        }
-        });
-    }
-}
-
-
-function send_win(){
-    $.ajax({
-    url: '/win_game',
-    type: 'POST',
-    dataType: 'json',
-    contentType:'application/json',
-    data: JSON.stringify({"id_task": game.id_task}),
-    success: function(json){
-        },
-    error: function(err) {
-        console.error(err);
-    }
-});
 }
 
 

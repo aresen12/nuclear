@@ -1,10 +1,10 @@
 {% extends "base.html" %}
 {% block content %}
 <link href="/static/css/profile.css" rel="stylesheet" type="text/css">
+<link href="/static/css/achievement.css" rel="stylesheet" type="text/css">
 <link href="/static/css/info.css" rel="stylesheet" type="text/css">
 <div class="upper">
     <h1 class="white-logo">Все достижения</h1>
-
     <div class="flex-on-desktop ">
         <div class="b-c menu-div">
             <a href="/profile " class="item-menu">
@@ -53,7 +53,7 @@
                     <div class=" main-ac">
                     {% for ach in item["list"] %}
                         {% if ach in items %}
-                    <div class="achievement-cont {{item['class']}}" style="" onclick="show_ach_text('{{text[ach][1]}}')">
+                    <div class="achievement-cont {{item['class']}}" onclick="show_ach_text('{{text[ach][1]}}')">
                         <img src="/static/img/achievement/{{text[ach][2]}}" class="achievement-img center-div">
                         <div class="center-div light-color">{{text[ach][0]}}</div>
                     </div>

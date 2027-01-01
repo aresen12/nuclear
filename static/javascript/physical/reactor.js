@@ -321,7 +321,6 @@ class Reactor {
         rc.update();
          let p = this.physical.thermal_power / 1e6;
         if (p.toFixed(0) >= 1){
-
             if (p.toFixed(0) == 1){
                 send_ach(11);
             } else if (p.toFixed(0) == 5){
@@ -329,9 +328,17 @@ class Reactor {
             }else if (p.toFixed(0) >= 3200){
                 send_ach(6);
             }
+            if (p > 3300 ){
+                if(game.type == 3){
+                    if(this.time < 60){
+                        send_ach(23);
+                    }
+                    send_ach(19);
+                }
 
-            if (this.time < 60 && p > 3300 && game.type == 3){
-                send_ach(23);
+            }
+            if (this.t1.w_e >= 500 && this.t2.w_e >= 500){
+                send_ach(37);
             }
         }
 
