@@ -350,7 +350,7 @@ function start_UI(reactor){
     for (let i = 0; i < reactor.chosen.length; i++){
         chosen(reactor.chosen[i][0], reactor.chosen[i][1], true);
     }
-    ui_power("lar_s", reactor.az.power_ar);
+    ui_power("lar_s", reactor.az.ar);
     ui_speed_SYZ(reactor.speed_SYZ);
     if (reactor.az.mode == 2){
        turn("azsr_start", 1, "АЗСР");

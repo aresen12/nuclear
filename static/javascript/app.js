@@ -162,7 +162,7 @@ function load_data_DB(json){
 
 function load_game_from_db(){
     if (room_id == "not_auth"){
-        location.reload()
+//        location.reload()
         document.getElementById("global_error_d").style.display = "none";
         return;
     }
@@ -260,4 +260,20 @@ function load_data(data){
     re.rdg2.work = data["rdg2"]["work"];
     re.rdg2.direction = data["rdg2"]["direction"];
     re.rdg2.power_e = data["rdg2"]["power_e"];
+}
+
+
+function upper_volume(id_audio){
+    const audio = document.getElementById("play" + id_audio);
+    audio.volume += 0.1;
+    let pr = document.getElementById(id_audio + "_progress");
+    pr.value = audio.volume;
+    }
+
+
+function down_volume(id_audio){
+    const audio = document.getElementById("play" + id_audio);
+    audio.volume -= 0.1;
+    let pr = document.getElementById(id_audio + "_progress");
+    pr.value = audio.volume;
 }

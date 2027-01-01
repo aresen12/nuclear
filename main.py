@@ -147,8 +147,12 @@ def profile():
             items = db_sess.query(Achievement.type).filter(current_user.id == Achievement.id_user).all()
             items = [_[0] for _ in items]
             db_sess.close()
+            file = open("db/jobs.json")
+            data = file.read()
+            file.close()
+            data = json.loads(data)
             return render_template("profile.html", items=items, text=ach_text, level=level,
-                                   calendar_ach=calendar_ach
+                                   calendar_ach=calendar_ach, job=data[str(level)]
                                    )
         return redirect("/login")
 

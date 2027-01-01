@@ -74,8 +74,10 @@
                         </svg>
                     </div>
                     <div class="r-m">
-                        <div class="white-logo logo2"> Имя {{current_user.name}}</div>
-                        <div class="white-logo"> username {{current_user.email}}</div>
+                        <div class="white-logo logo2"> {{current_user.name}} ({{job}})</div>
+                        <div class="white-logo">
+                           <div>username:</div>
+                                {{current_user.email}}</div>
                         <div class="white-logo min-font">Участвует c {{current_user.get_date()}}</div>
                         <div class="light-color">
                             <div class="flex-div">
