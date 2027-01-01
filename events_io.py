@@ -12,8 +12,8 @@ socketio = SocketIO(cors_allowed_origins="*")
 
 @socketio.on('connect')
 def handle_connect():
-    if current_user.is_authenticated:
-        join_room(f'u{current_user.id}')
+    # if current_user.is_authenticated:
+    #     join_room(f'u{current_user.id}')
     client_sid = request.sid  # Получаем SID клиента
     # Можно отправить SID обратно клиенту
     emit('server_sid_response', {'sid': client_sid})
@@ -26,10 +26,12 @@ def send_connect(data):
 
 @socketio.on('join')
 def on_join(data):
+    l_r = rooms(sid=request.sid)
     room = data['room']
-    if not (room in rooms()):
+    if not (room in l_r):
+        join_room(room)
         db_sess = db_session.create_session()
-        r = db_sess.query(Reactor).filter(Reactor.id == room).first()
+        r = db_sess.get(Reactor, room)
         if not (r is None):
             r.cnt_player += 1
             db_sess.commit()
@@ -38,7 +40,6 @@ def on_join(data):
             if not (r is None) and r.main_player == current_user.id:
                 emit("join_main_player", to=room)
         db_sess.close()
-    join_room(room)
 
 
 @socketio.on('room_message')
@@ -113,20 +114,23 @@ def set_unset_down_direction(data):
 
 @socketio.on('disconnect')
 def handle_disconnect():
-    for room in list(rooms()):  # Создаём копию, чтобы безопасно менять ключи
+    rooms_list = list(rooms())
+    db_sess = db_session.create_session()
+    for room in rooms_list:  # Создаём копию, чтобы безопасно менять ключи
         leave_room(room)
-        db_sess = db_session.create_session()
-        r = db_sess.query(Reactor).filter(Reactor.id == room).first()
-        if not (r is None):
-            print("leave", r.cnt_player)
-            if r.cnt_player - 1 > 0:
-                r.cnt_player -= 1
-            else:
-                r.cnt_player = 0
-                r.activiti = False
-            print("leave2", r.cnt_player)
-            db_sess.commit()
-        db_sess.close()
+        try:
+            room = int(room)
+            r = db_sess.get(Reactor, int(room))
+            if not (r is None):
+                if r.cnt_player - 1 >= 0:
+                    r.cnt_player -= 1
+                else:
+                    r.cnt_player = 0
+                    r.activiti = False
+        except ValueError:
+            print("er", room)
+    db_sess.commit()
+    db_sess.close()
 
 
 @socketio.on("chosen_current")
@@ -148,7 +152,6 @@ def set_unset_up_direction(data):
 def connect_other_room_a(data):
     data["id_device"] = request.sid
     emit("connect_other_room", data, to=data['room'])
-    print("test")
 
 
 @socketio.on("set_speed_SYZ")

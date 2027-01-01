@@ -82,6 +82,11 @@ progress::-webkit-progress-value {
         height: 80vw;
     }
 
+    .left-cont{
+    width: 100vw;
+}
+
+
     .achievement-cont{
     width: 38vw;
     min-height: 43vw;

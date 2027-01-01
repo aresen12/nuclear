@@ -40,12 +40,14 @@
 
             {% for i in range(reactors|length) %}
             <div class="card-bshy">
-                {% if (i + 1) % 3 == 0 %}
-                <img src="/static/img/bg_room3.png" class="card-img-top" alt="...">
+                {% if (i + 1) % 4 == 0 %}
+                <img src="/static/img/bg/bg_room4.png" class="card-img-top" alt="...">
+                {% elif (i + 1) % 3 == 0 %}
+                <img src="/static/img/bg/bg_room3.png" class="card-img-top" alt="...">
                 {% elif (i + 1) % 2 == 0 %}
-                <img src="/static/img/bg_room1.png" class="card-img-top" alt="...">
+                <img src="/static/img/bg/bg_room1.png" class="card-img-top" alt="...">
                 {% else %}
-                <img src="/static/img/bg_room2.png" class="card-img-top" alt="...">
+                <img src="/static/img/bg/bg_room2.png" class="card-img-top" alt="...">
                 {% endif %}
                 <div class="card-body">
                     <h5 class="card-title logo3 white-logo">{{reactors[i].name}} (Игроков
