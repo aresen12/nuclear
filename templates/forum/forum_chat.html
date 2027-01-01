@@ -74,10 +74,14 @@
 <script src="/static/javascript/forum/events.js"></script>
 <script src="/static/javascript/forum/app_class.js"></script>
       {% if auth_flag %}
-        <script>const app = new Application({{current_user.id}},  "chat{{chat.id}}", {{chat.status}});</script>
+        <script>const app = new Application({{current_user.id}},  "chat{{chat.id}}", {{chat.status}});
+        achievement = {{achievement}};
+        </script>
 
 {% else %}
-<script>const app = new Application(-1, "chat{{chat.id}}", 1);</script>
+<script>const app = new Application(-1, "chat{{chat.id}}", 1);
+
+</script>
            {% endif %}
 
 

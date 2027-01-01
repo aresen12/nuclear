@@ -27,9 +27,9 @@ class Game{
   },
   "4": {
       "title": "1600 МВт",
-      "text": "Уменьшить мощность реактора с 3200 мвт до 1600. У удержать реактор в стабильном состоянии 2 мин",
+      "text": "Уменьшить мощность реактора с 3200 мвт до 1600. У удержать реактор в стабильном состоянии 1 мин",
       "points": 75,
-    "time": 600,
+    "time": 1200,
     "time_work": 60,
     "condition": "w3200"
   },
@@ -122,7 +122,7 @@ class Game{
 }
 
     check_end_game(reactor){
-        if (reactor.physical.thermal_power /1e6 >= 3300 || reactor.az.az_5 || reactor.az.az_b){
+        if (reactor.physical.thermal_power /    1e6 >= 3300 || reactor.az.az_5 || reactor.az.az_b){
             return true;
         }
         if (this.global_time > this.tasks[this.id_task]["time"]){

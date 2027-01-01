@@ -8,6 +8,15 @@
     overflow:hidden;
 }
 
+
+.left-cont{
+    width: 70vw;
+}
+
+
+.min-font{
+    font-size: 12px;
+}
 .w100{
     min-width: 70vw;
 }

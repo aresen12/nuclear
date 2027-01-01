@@ -3,7 +3,7 @@ from flask import (
     Blueprint, redirect, render_template, request,
 )
 from data import db_session
-from data.user import User
+from data.achievement import Achievement
 from flask_login import current_user
 from data.chat import Chat, get_chats, get_chats_by
 from flask_socketio import emit
@@ -22,6 +22,7 @@ def m_st(cnt=10):
         if current_user.is_authenticated:
             auth_flag = True
         chats = get_chats(cnt)
+
         return render_template("/forum/forum_main.html",
                                title='Форум', chats=chats[0], auth_flag=auth_flag,
                                description="Форум Симулятора ядерного реактора РБМК-1000", number=1
@@ -60,9 +61,12 @@ def sort_by_type(type_chat, cnt=10):
 def chat_tem(id_chat):
     if request.method == 'GET':
         auth_flag = False
-        if current_user.is_authenticated:
-            auth_flag = True
+        achievement = []
         db_sess = db_session.create_session()
+        if current_user.is_authenticated:
+            achievement = db_sess.query(Achievement.type).filter(current_user.id == Achievement.id_user).all()
+            achievement = [_[0] for _ in achievement]
+            auth_flag = True
         chat = db_sess.get(Chat, int(id_chat))
         file___ = open("static/img/emoji/meta_data.json", mode="r")
         metadata = json.load(file___)
@@ -70,7 +74,7 @@ def chat_tem(id_chat):
         mode = chat.status
         db_sess.close()
         return render_template("/forum/forum_chat.html", meta_data=metadata,
-                               title='Форум', chat=chat, auth_flag=auth_flag, number=int(mode))
+                               title='Форум', chat=chat, auth_flag=auth_flag, number=int(mode), achievement=achievement)
     return redirect("/login")
 
 

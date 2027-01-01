@@ -19,8 +19,29 @@ function set_emoji(id_mess, id_emoji){
     }
 }
 
+function send_ach(numer){
+    if (!achievement.includes(numer)){
+        $.ajax({
+            url: '/b/send_ach',
+            type: 'POST',
+            dataType: 'json',
+            contentType:'application/json',
+            data: JSON.stringify({"numer": numer}),
+            success: function(json){
+                achievement.push(numer);
+            },
+            error: function(err) {
+
+                console.error(err);
+        }
+        });
+    }
+}
+
+
 
 function send_io_mess() {
+    send_ach(39);
     const chat_id = app.c_chat.chat_id;
     const input = document.getElementById('about');
     const message = input.value;

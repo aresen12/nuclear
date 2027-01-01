@@ -31,6 +31,17 @@ class User(SqlAlchemyBase, UserMixin, SerializerMixin):
         hashed = hashlib.md5(data_base_password.encode())
         return self.password == hashed.hexdigest()
 
+    def get_date(self):
+        return self.reg_date.split(" ")[0]
+
+    def check_ach(self):
+        data = datetime.datetime.today()
+        reg = datetime.datetime.strptime(self.get_date(), "%Y-%m-%d")
+        if data - reg >= datetime.timedelta(days=31):
+            return True
+        return False
+
+
     def __repr__(self):
         return self.name, self.email
 

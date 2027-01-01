@@ -4,7 +4,6 @@
 <link href="/static/css/info.css" rel="stylesheet" type="text/css">
 <div class="upper">
     <h1 class="white-logo">Профиль пользователя</h1>
-
     <div class="flex-on-desktop ">
         <div class="b-c menu-div">
             <a href="/profile " class="current-item">
@@ -77,6 +76,7 @@
                     <div class="r-m">
                         <div class="white-logo logo2"> Имя {{current_user.name}}</div>
                         <div class="white-logo"> username {{current_user.email}}</div>
+                        <div class="white-logo min-font">Участвует c {{current_user.get_date()}}</div>
                         <div class="light-color">
                             <div class="flex-div">
                                 <h5>Уровень {{level}}</h5>
@@ -106,24 +106,33 @@
 
             </div>
             <div class="b-c text-div">
-                <div>
                     <div class="white-logo logo2 ">Календарные достижения</div>
+                <div class="flex-div main-ac">
                     {% for ach in calendar_ach %}
                     {% if not ach in items %}
                     <div id="ach{{ach}}" class="achievement-cont" onclick="show_ach_text('{{text[ach][1]}}')">
                         <img src="/static/img/achievement/{{text[ach][2]}}" class="achievement-img center-div">
                         <div class="center-div light-color">{{text[ach][0]}}</div>
-                        <button id="btn_a{{ach}}" onclick="send_ach({{ach}})" class="btn btn-primary center-div">
+                        <button style="display:flex; justify-content: center;" id="btn_a{{ach}}" onclick="send_ach({{ach}})" class="btn btn-primary center-div">
                             Забрать
                         </button>
                     </div>
                     {% endif %}
                     {% endfor %}
 
-                </div>
+                {% if not (38 in items)  and current_user.check_ach() %}
+                <div id="ach38" class="achievement-cont" onclick="show_ach_text('{{text[38][1]}}')">
+                        <img src="/static/img/achievement/{{text[38][2]}}" class="achievement-img center-div">
+                        <div class="center-div light-color">{{text[38][0]}}</div>
+                        <button style="display:flex; justify-content: center;" id="btn_a38" onclick="send_ach(38)" class="btn btn-primary center-div">
+                            Забрать
+                        </button>
+                    </div>
+                {% endif %}
                 {% if calendar_ach|length == 0 %}
                 <div class="light-color"> Пока ничего нет</div>
                 {% endif %}
+                    </div>
             </div>
         </div>
     </div>
